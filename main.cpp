@@ -1,6 +1,5 @@
 #include <winsock2.h>
 #include <fstream>
-
 #pragma comment(lib, "ws2_32.lib")
 
 int main() {
@@ -17,4 +16,16 @@ int main() {
   connect(s, (sockaddr*)&addr, sizeof(addr));
 
   std::ofstream file("received.txt", std::ios::binary);
+
+  char buffer[4096];
+  int n;
+
+  while ((n = recv(s, buffer, sizeof(buffer), 0)) > 0)
+      file.write(buffer, n);
+
+  file.close();
+  closesocket(s);
+  WSACleanup();
+
+  return 0;
 }
